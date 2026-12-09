@@ -135,6 +135,46 @@ void ILevelTransitionRightUpHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Level transition right up\n");
 }
 
+void ICollectLifeHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
+	IPrint("Life collected\n");
+}
+
+void ICollectBigLifeHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
+	IPrint("BigLife collected\n");
+}
+
+void ICollectKeyHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
+	IPrint("Key collected\n");
+}
+
+void ICollectCoinHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
+	IPrint("Coin collected\n");
+}
+
+void ICollectCartHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
+	IPrint("Cart collected\n");
+}
+
+void ICollectHeadHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
+	IPrint("Head collected\n");
+}
+
+void ICollectBodyHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
+	IPrint("Body collected\n");
+}
+
+void ICollectHeartHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
+	IPrint("Heart collected\n");
+}
+
+void IButtonHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
+	IPrint("Button hit\n");
+}
+
+void IFastfallJerkdownHook(void) {
+	IPrint("Player fastfalled\n");
+}
+
 bool IRegisterHooks(void) {
 	if (!IPatchDetour((void*)TEIN_ADDR_PLAYER_INIT_CALL1, ICreatePlayerHook, true)) return false;
 	if (!IPatchDetour((void*)TEIN_ADDR_PLAYER_INIT_CALL2, ICreatePlayerHook, true)) return false;
@@ -172,6 +212,17 @@ bool IRegisterHooks(void) {
 	if (!IPatchDetour((void*)TEIN_ADDR_TRANS_RIGHT_UP_CALL2, ILevelTransitionRightUpHook, true)) return false;
 	if (!IPatchDetour((void*)TEIN_ADDR_TRANS_RIGHT_DOWN_CALL, ILevelTransitionRightDownHook, true)) return false;
 	
+	if (!IPatchDetour((void*)TEIN_ADDR_COLLECTIBLE_LIFE_CALL, ICollectLifeHook, true)) return false;
+	if (!IPatchDetour((void*)TEIN_ADDR_COLLECTIBLE_BIGLIFE_CALL, ICollectBigLifeHook, true)) return false;
+	if (!IPatchDetour((void*)TEIN_ADDR_COLLECTIBLE_KEY_CALL, ICollectKeyHook, true)) return false;
+	if (!IPatchDetour((void*)TEIN_ADDR_COLLECTIBLE_COIN_CALL, ICollectCoinHook, true)) return false;
+	if (!IPatchDetour((void*)TEIN_ADDR_COLLECTIBLE_CART_CALL, ICollectCartHook, true)) return false;
+	if (!IPatchDetour((void*)TEIN_ADDR_COLLECTIBLE_HEAD_CALL, ICollectHeadHook, true)) return false;
+	if (!IPatchDetour((void*)TEIN_ADDR_COLLECTIBLE_BODY_CALL, ICollectBodyHook, true)) return false;
+	if (!IPatchDetour((void*)TEIN_ADDR_COLLECTIBLE_HEART_CALL, ICollectHeartHook, true)) return false;
+	
+	if (!IPatchDetour((void*)TEIN_ADDR_BUTTONTILE_CALL, IButtonHook, true)) return false;
+	
 	if (!IPatchInject((void*)TEIN_ADDR_ENEMY_BOUNCE, IEnemyBounceHook, 8)) return false;
 	if (!IPatchInject((void*)TEIN_ADDR_MUSH_BOUNCE, IMushBounceHook, 8)) return false;
 	if (!IPatchInject((void*)TEIN_ADDR_HIGH_BOUNCE, IHighBouceHook, 8)) return false;
@@ -180,6 +231,7 @@ bool IRegisterHooks(void) {
 	if (!IPatchInject((void*)TEIN_ADDR_BONUS_JUMP, IBonusJumpHook, 8)) return false;
 	if (!IPatchInject((void*)TEIN_ADDR_CORNER_JUMP, ICornerJumpHook, 8)) return false;
 	if (!IPatchInject((void*)TEIN_ADDR_LONG_JUMP, ILongJumpHook, 8)) return false;
+	if (!IPatchInject((void*)TEIN_ADDR_FASTFALL_JERKDOWN, IFastfallJerkdownHook, 8)) return false;
 	
 	if (!IPatchInject((void*)TEIN_ADDR_PLAYER_UPDATE_END, IPlayerUpdateEnd, 5)) return false;
 	

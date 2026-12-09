@@ -60,6 +60,8 @@ address in Ghidra instead. The entrypoint is used to correct for relocations.
 #define TEIN_ADDR_MUSH_BOUNCE 0x004e80c6 // Player.cpp:706 (8 bytes)
 #define TEIN_ADDR_HIGH_BOUNCE 0x004ea0fa // Player.cpp:1240 (8 bytes)
 
+#define TEIN_ADDR_FASTFALL_JERKDOWN 0x004e85bd // Player.cpp:786 (8 bytes)
+
 #define TEIN_ADDR_PLAYER_UPDATE_END 0x004ebcc9 // Player.cpp:1699 (5)
 
 #define TEIN_ADDR_PLAYER_INIT_CALL1 0x004ceabc // Entity.h:165 (5)
@@ -68,5 +70,16 @@ address in Ghidra instead. The entrypoint is used to correct for relocations.
 #define TEIN_ADDR_NPC_INTERACT 0x004da57d // NPC.cpp:140 (7)
 
 #define TEIN_ADDR_ORB_EXPLODE 0x004dee1f // Orbs.cpp:166 (5)
+
+#define TEIN_ADDR_COLLECTIBLE_LIFE_CALL 0x0049776e // Collectible.cpp:99 (5)
+#define TEIN_ADDR_COLLECTIBLE_BIGLIFE_CALL 0x00497812 // Collectible.cpp:108 (5)
+#define TEIN_ADDR_COLLECTIBLE_KEY_CALL 0x00497975 // Collectible.cpp:116 (5)
+#define TEIN_ADDR_COLLECTIBLE_COIN_CALL 0x00497a19 // Collectible.cpp:117 (5)
+#define TEIN_ADDR_COLLECTIBLE_CART_CALL 0x00497ac4 // Collectible.cpp:118 (5)
+#define TEIN_ADDR_COLLECTIBLE_HEAD_CALL 0x00497b6f // Collectible.cpp:120 (5)
+#define TEIN_ADDR_COLLECTIBLE_BODY_CALL 0x00497cef // Collectible.cpp:127 (5)
+#define TEIN_ADDR_COLLECTIBLE_HEART_CALL 0x00497e6f // Collectible.cpp:134 (5)
+
+#define TEIN_ADDR_BUTTONTILE_CALL 0x0048babb // AnimatedTiles.cpp:52 (5)
 
 #endif
