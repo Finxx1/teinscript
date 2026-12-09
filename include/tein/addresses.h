@@ -29,6 +29,23 @@ address in Ghidra instead. The entrypoint is used to correct for relocations.
 #define TEIN_ADDR_TOXIC_DIE_CALL 0x004ead84 // Player.cpp:1422 (5 bytes)
 #define TEIN_ADDR_MOTHER_DIE_CALL 0x004eae43 // Player.cpp:1431 (5 bytes)
 #define TEIN_ADDR_AGON_DIE_CALL 0x004eb16a // Player.cpp:1492 (5 bytes)
+
+#define TEIN_ADDR_TRANS_LEFT_CALL1 0x004e9bd6 // Player.cpp:1149 (5 bytes)
+#define TEIN_ADDR_TRANS_LEFT_CALL2 0x004e9c98 // Player.cpp:1167 (5 bytes)
+#define TEIN_ADDR_TRANS_DOWN_CALL1 0x004e9ba5 // Player.cpp:1144 (5 bytes)
+#define TEIN_ADDR_TRANS_DOWN_CALL2 0x004e9c65 // Player.cpp:1163 (5 bytes)
+#define TEIN_ADDR_TRANS_RIGHT_CALL1 0x004e9c07 // Player.cpp:1153 (5 bytes)
+#define TEIN_ADDR_TRANS_RIGHT_CALL2 0x004e9ccb // Player.cpp:1171 (5 bytes)
+#define TEIN_ADDR_TRANS_UP_CALL1 0x004e9c38 // Player.cpp:1157 (5 bytes)
+#define TEIN_ADDR_TRANS_UP_CALL2 0x004e9cfe // Player.cpp:1175 (5 bytes)
+#define TEIN_ADDR_TRANS_LEFT_UP_CALL1 0x004e9d31 // Player.cpp:1180 (5 bytes)
+#define TEIN_ADDR_TRANS_LEFT_UP_CALL2 0x004e9df5 // Player.cpp:1198 (5 bytes)
+#define TEIN_ADDR_TRANS_LEFT_DOWN_CALL1 0x004e9d64 // Player.cpp:1184 (5 bytes)
+#define TEIN_ADDR_TRANS_LEFT_DOWN_CALL2 0x004e9e28 // Player.cpp:1202 (5 bytes)
+#define TEIN_ADDR_TRANS_RIGHT_UP_CALL1 0x004e9d97 // Player.cpp:1188 (5 bytes)
+#define TEIN_ADDR_TRANS_RIGHT_UP_CALL2 0x004e9e58 // Player.cpp:1206 (5 bytes)
+#define TEIN_ADDR_TRANS_RIGHT_DOWN_CALL 0x004e9e88 // Player.cpp:1215 (5 bytes)
+
 #define TEIN_ADDR_FINALSTEVE_DIE_CALL1 0x004ef72d // ProgressionTrigers.cpp:320 (5 bytes)
 #define TEIN_ADDR_FINALSTEVE_DIE_CALL2 0x004ef73b // ProgressionTrigers.cpp:320 (5 bytes)
 

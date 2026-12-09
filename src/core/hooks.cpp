@@ -103,6 +103,38 @@ void IOrbExplodeHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Orb exploded\n");
 }
 
+void ILevelTransitionLeftHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
+	IPrint("Level transition left\n");
+}
+
+void ILevelTransitionRightHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
+	IPrint("Level transition right\n");
+}
+
+void ILevelTransitionDownHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
+	IPrint("Level transition down\n");
+}
+
+void ILevelTransitionUpHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
+	IPrint("Level transition up\n");
+}
+
+void ILevelTransitionLeftDownHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
+	IPrint("Level transition left down\n");
+}
+
+void ILevelTransitionLeftUpHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
+	IPrint("Level transition left up\n");
+}
+
+void ILevelTransitionRightDownHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
+	IPrint("Level transition right down\n");
+}
+
+void ILevelTransitionRightUpHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
+	IPrint("Level transition right up\n");
+}
+
 bool IRegisterHooks(void) {
 	if (!IPatchDetour((void*)TEIN_ADDR_PLAYER_INIT_CALL1, ICreatePlayerHook, true)) return false;
 	if (!IPatchDetour((void*)TEIN_ADDR_PLAYER_INIT_CALL2, ICreatePlayerHook, true)) return false;
@@ -122,6 +154,24 @@ bool IRegisterHooks(void) {
 	
 	if (!IPatchDetour((void*)TEIN_ADDR_LEDGE_GRAB_SOUND_CALL, ILedgeGrabHook, true)) return false;
 	
+	if (!IPatchDetour((void*)TEIN_ADDR_ORB_EXPLODE, IOrbExplodeHook, true)) return false;
+	
+	if (!IPatchDetour((void*)TEIN_ADDR_TRANS_LEFT_CALL1, ILevelTransitionLeftHook, true)) return false;
+	if (!IPatchDetour((void*)TEIN_ADDR_TRANS_LEFT_CALL2, ILevelTransitionLeftHook, true)) return false;
+	if (!IPatchDetour((void*)TEIN_ADDR_TRANS_DOWN_CALL1, ILevelTransitionDownHook, true)) return false;
+	if (!IPatchDetour((void*)TEIN_ADDR_TRANS_DOWN_CALL2, ILevelTransitionDownHook, true)) return false;
+	if (!IPatchDetour((void*)TEIN_ADDR_TRANS_RIGHT_CALL1, ILevelTransitionRightHook, true)) return false;
+	if (!IPatchDetour((void*)TEIN_ADDR_TRANS_RIGHT_CALL2, ILevelTransitionRightHook, true)) return false;
+	if (!IPatchDetour((void*)TEIN_ADDR_TRANS_UP_CALL1, ILevelTransitionUpHook, true)) return false;
+	if (!IPatchDetour((void*)TEIN_ADDR_TRANS_UP_CALL2, ILevelTransitionUpHook, true)) return false;
+	if (!IPatchDetour((void*)TEIN_ADDR_TRANS_LEFT_UP_CALL1, ILevelTransitionLeftUpHook, true)) return false;
+	if (!IPatchDetour((void*)TEIN_ADDR_TRANS_LEFT_UP_CALL2, ILevelTransitionLeftUpHook, true)) return false;
+	if (!IPatchDetour((void*)TEIN_ADDR_TRANS_LEFT_DOWN_CALL1, ILevelTransitionLeftDownHook, true)) return false;
+	if (!IPatchDetour((void*)TEIN_ADDR_TRANS_LEFT_DOWN_CALL2, ILevelTransitionLeftDownHook, true)) return false;
+	if (!IPatchDetour((void*)TEIN_ADDR_TRANS_RIGHT_UP_CALL1, ILevelTransitionRightUpHook, true)) return false;
+	if (!IPatchDetour((void*)TEIN_ADDR_TRANS_RIGHT_UP_CALL2, ILevelTransitionRightUpHook, true)) return false;
+	if (!IPatchDetour((void*)TEIN_ADDR_TRANS_RIGHT_DOWN_CALL, ILevelTransitionRightDownHook, true)) return false;
+	
 	if (!IPatchInject((void*)TEIN_ADDR_ENEMY_BOUNCE, IEnemyBounceHook, 8)) return false;
 	if (!IPatchInject((void*)TEIN_ADDR_MUSH_BOUNCE, IMushBounceHook, 8)) return false;
 	if (!IPatchInject((void*)TEIN_ADDR_HIGH_BOUNCE, IHighBouceHook, 8)) return false;
@@ -134,7 +184,6 @@ bool IRegisterHooks(void) {
 	if (!IPatchInject((void*)TEIN_ADDR_PLAYER_UPDATE_END, IPlayerUpdateEnd, 5)) return false;
 	
 	if (!IPatchInject((void*)TEIN_ADDR_NPC_INTERACT, INPCHook, 7)) return false;
-	if (!IPatchDetour((void*)TEIN_ADDR_ORB_EXPLODE, IOrbExplodeHook, true)) return false;
 	
 	return true;
 }
