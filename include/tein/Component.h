@@ -3,7 +3,7 @@
 
 namespace glaiel {
 
-struct Component;
+class Component;
 
 }
 
@@ -11,8 +11,10 @@ struct Component;
 
 namespace glaiel {
 
-struct Component {
-	int _padding_[2];
+class Component {
+public:
+	void* vtable;
+	int _padding_;
 	glaiel::Entity* entity;
 	bool deleted;
 	bool enabled;

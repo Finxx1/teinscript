@@ -7,7 +7,7 @@
 
 namespace glaiel {
 
-struct EntityManager;
+class EntityManager;
 
 }
 
@@ -16,7 +16,8 @@ struct EntityManager;
 
 namespace glaiel {
 
-struct EntityManager {
+class EntityManager {
+public:
 	std::vector<Entity> Entities;
 	std::vector<int> NullEntities;
 	std::vector<Component> Components;

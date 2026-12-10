@@ -7,23 +7,21 @@
 
 namespace glaiel {
 
-struct Player;
+class Player;
 
 }
 
+#include "Entity.h"
 #include "EntityManager.h"
 #include "Component.h"
+#include "Transform.h"
 #include "Math.h"
 
 namespace glaiel {
 
-struct Player {
-	int _padding_;
-	glaiel::EntityManager* manager;
-	bool deleted;
-	bool enabled;
-	std::vector<glaiel::Component> components;
-	void* transform;
+class Player : public Component {
+public:
+	glaiel::Transform* transform;
 	void* renderer;
 	void* input;
 	void* animator;

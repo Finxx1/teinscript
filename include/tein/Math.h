@@ -8,7 +8,8 @@ struct Vec2D {
 	double y;
 };
 
-struct CollisionBoundingBox {
+class CollisionBoundingBox {
+public:
 	int _padding_;
 	glaiel::Vec2D offset;
 	glaiel::Vec2D dimensions;

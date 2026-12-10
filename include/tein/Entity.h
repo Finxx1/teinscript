@@ -5,7 +5,7 @@
 
 namespace glaiel {
 
-struct Entity;
+class Entity;
 
 }
 
@@ -14,7 +14,8 @@ struct Entity;
 
 namespace glaiel {
 
-struct Entity {
+class Entity {
+public:
 	int _padding_;
 	glaiel::EntityManager* manager;
 	bool deleted;
