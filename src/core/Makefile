@@ -2,14 +2,14 @@
 
 all: teinmodcore.dll
 
-CFLAGS = /nologo /EHsc /W3 /I ../../include /Z7
+CFLAGS = /nologo /EHsc /W3 /I ../../include /Z7 /DTEINMODCORE_EXPORT
 LINKFLAGS = /NOLOGO /DLL /INCREMENTAL:NO
 
 !IFDEF DEBUG
 LINKFLAGS = /DEBUG $(LINKFLAGS)
 !ENDIF
 
-OBJS = main.obj patch.obj hooks.obj
+OBJS = main.obj patch.obj hooks.obj registry.obj
 LIBS = user32.lib
 
 teinmodcore.dll: $(OBJS)

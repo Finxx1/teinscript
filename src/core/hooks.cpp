@@ -9,170 +9,252 @@ void ICreatePlayerHook(uintptr_t self, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("New player %p\n", self);
 	
 	ICurrentPlayer = (glaiel::Player*)self;
+	
+	IRegistryCallPlayerEventHooks(TEIN_PLAYER_EVENT_CREATE);
 }
 
 void ISpikeDeathHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Player died to tile\n");
+	
+	IRegistryCallDeathEventHooks(TEIN_DEATH_EVENT_TILE);
 }
 
 void IResetDeathHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Player died by reset\n");
+	
+	IRegistryCallDeathEventHooks(TEIN_DEATH_EVENT_RESET);
 }
 
 void IEnemyDeathHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Player died to enemy\n");
+	
+	IRegistryCallDeathEventHooks(TEIN_DEATH_EVENT_ENEMY);
 }
 
 void IOobDeathHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Player died to out of bounds\n");
+	
+	IRegistryCallDeathEventHooks(TEIN_DEATH_EVENT_OOB);
 }
 
 void ISquishXDeathHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Player died to x squish\n");
+	
+	IRegistryCallDeathEventHooks(TEIN_DEATH_EVENT_SQUISH);
 }
 
 void ISquishYDeathHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Player died to y squish\n");
+	
+	IRegistryCallDeathEventHooks(TEIN_DEATH_EVENT_SQUISH);
 }
 
 void ISquishDeathHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Player died to squish\n");
+	
+	IRegistryCallDeathEventHooks(TEIN_DEATH_EVENT_SQUISH);
 }
 
 void IToxicDeathHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Player died to toxic\n");
+	
+	IRegistryCallDeathEventHooks(TEIN_DEATH_EVENT_TOXIC);
 }
 
 void IMotherDeathHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Player died to mother\n");
+	
+	IRegistryCallDeathEventHooks(TEIN_DEATH_EVENT_MOTHER);
 }
 
 void IAgonDieHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Player died to agon\n");
+	
+	IRegistryCallDeathEventHooks(TEIN_DEATH_EVENT_AGON);
 }
 
 void IFinalSteveDieHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Player died to final steve\n");
+	
+	IRegistryCallDeathEventHooks(TEIN_DEATH_EVENT_FINALSTEVE);
 }
 
 void IEnemyBounceHook(void) {
 	IPrint("Player enemy bounced\n");
+	
+	IRegistryCallPlayerEventHooks(TEIN_PLAYER_EVENT_BOUNCE_ENEMY);
 }
 
 void IMushBounceHook(void) {
 	IPrint("Player mush bounced\n");
+	
+	IRegistryCallPlayerEventHooks(TEIN_PLAYER_EVENT_BOUNCE_MUSH);
 }
 
 void IHighBouceHook(void) {
 	IPrint("Player high bounced\n");
+	
+	IRegistryCallPlayerEventHooks(TEIN_PLAYER_EVENT_BOUNCE_HIGH);
 }
 
 void IGroundJumpHook(void) {
 	IPrint("Player ground jumped\n");
+	
+	IRegistryCallPlayerEventHooks(TEIN_PLAYER_EVENT_JUMP_GROUND);
 }
 
 void IBonusJumpHook(void) {
 	IPrint("Player bonus jumped\n");
+	
+	IRegistryCallPlayerEventHooks(TEIN_PLAYER_EVENT_JUMP_BONUS);
 }
 
 void ICornerJumpHook(void) {
 	IPrint("Player corner jumped\n");
+	
+	IRegistryCallPlayerEventHooks(TEIN_PLAYER_EVENT_JUMP_CORNER);
 }
 
 void ILongJumpHook(void) {
 	IPrint("Player long jumped\n");
+	
+	IRegistryCallPlayerEventHooks(TEIN_PLAYER_EVENT_JUMP_LONG);
 }
 
 void IPlayerUpdateEnd(void) {
 	if (ICurrentPlayer->MoveX < 0.0) {
 		//IPrint("Player moved left\n");
+		IRegistryCallPlayerEventHooks(TEIN_PLAYER_EVENT_MOVE_LEFT);
 	} else if (ICurrentPlayer->MoveX > 0.0) {
 		//IPrint("Player moved right\n");
+		IRegistryCallPlayerEventHooks(TEIN_PLAYER_EVENT_MOVE_RIGHT);
 	}
 }
 
 void ILedgeGrabHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Player grabbed ledge\n");
+	
+	IRegistryCallPlayerEventHooks(TEIN_PLAYER_EVENT_GRAB_LEDGE);
 }
 
 void INPCHook(void) {
 	IPrint("NPC activated\n");
+	
+	IRegistryCallTileEventHooks(TEIN_TILE_EVENT_NPC);
 }
 
 void IOrbExplodeHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Orb exploded\n");
+	
+	IRegistryCallTileEventHooks(TEIN_TILE_EVENT_MINE_EXPLODE);
 }
 
 void ILevelTransitionLeftHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Level transition left\n");
+	
+	IRegistryCallLevelEventHooks(TEIN_LEVEL_EVENT_TRANSITION_LEFT);
 }
 
 void ILevelTransitionRightHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Level transition right\n");
+	
+	IRegistryCallLevelEventHooks(TEIN_LEVEL_EVENT_TRANSITION_RIGHT);
 }
 
 void ILevelTransitionDownHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Level transition down\n");
+	
+	IRegistryCallLevelEventHooks(TEIN_LEVEL_EVENT_TRANSITION_DOWN);
 }
 
 void ILevelTransitionUpHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Level transition up\n");
+	
+	IRegistryCallLevelEventHooks(TEIN_LEVEL_EVENT_TRANSITION_UP);
 }
 
 void ILevelTransitionLeftDownHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Level transition left down\n");
+	
+	IRegistryCallLevelEventHooks(TEIN_LEVEL_EVENT_TRANSITION_LEFT_DOWN);
 }
 
 void ILevelTransitionLeftUpHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Level transition left up\n");
+	
+	IRegistryCallLevelEventHooks(TEIN_LEVEL_EVENT_TRANSITION_LEFT_UP);
 }
 
 void ILevelTransitionRightDownHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Level transition right down\n");
+	
+	IRegistryCallLevelEventHooks(TEIN_LEVEL_EVENT_TRANSITION_RIGHT_DOWN);
 }
 
 void ILevelTransitionRightUpHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Level transition right up\n");
+	
+	IRegistryCallLevelEventHooks(TEIN_LEVEL_EVENT_TRANSITION_RIGHT_UP);
 }
 
 void ICollectLifeHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Life collected\n");
+	
+	IRegistryCallCollectEventHooks(TEIN_COLLECT_EVENT_LIFE);
 }
 
 void ICollectBigLifeHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("BigLife collected\n");
+	
+	IRegistryCallCollectEventHooks(TEIN_COLLECT_EVENT_BIGLIFE);
 }
 
 void ICollectKeyHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Key collected\n");
+	
+	IRegistryCallCollectEventHooks(TEIN_COLLECT_EVENT_KEY);
 }
 
 void ICollectCoinHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Coin collected\n");
+	
+	IRegistryCallCollectEventHooks(TEIN_COLLECT_EVENT_COIN);
 }
 
 void ICollectCartHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Cart collected\n");
+	
+	IRegistryCallCollectEventHooks(TEIN_COLLECT_EVENT_CART);
 }
 
 void ICollectHeadHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Head collected\n");
+	
+	IRegistryCallCollectEventHooks(TEIN_COLLECT_EVENT_HEAD);
 }
 
 void ICollectBodyHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Body collected\n");
+	
+	IRegistryCallCollectEventHooks(TEIN_COLLECT_EVENT_BODY);
 }
 
 void ICollectHeartHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Heart collected\n");
+	
+	IRegistryCallCollectEventHooks(TEIN_COLLECT_EVENT_HEART);
 }
 
 void IButtonHook(uintptr_t, uintptr_t, uintptr_t, uintptr_t) {
 	IPrint("Button hit\n");
+	
+	IRegistryCallTileEventHooks(TEIN_TILE_EVENT_BUTTONTILE);
 }
 
 void IFastfallJerkdownHook(void) {
 	IPrint("Player fastfalled\n");
+	
+	IRegistryCallPlayerEventHooks(TEIN_PLAYER_EVENT_FASTFALL);
 }
 
 bool IRegisterHooks(void) {
@@ -238,4 +320,8 @@ bool IRegisterHooks(void) {
 	if (!IPatchInject((void*)TEIN_ADDR_NPC_INTERACT, INPCHook, 7)) return false;
 	
 	return true;
+}
+
+extern "C" void EXPORT * IGetCurrentPlayer(void) {
+	return ICurrentPlayer;
 }

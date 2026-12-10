@@ -1,6 +1,7 @@
 #include <Windows.h>
 #include <psapi.h>
 
+#include <stdlib.h>
 #include <stdarg.h>
 
 #include <tein/addresses.h>
@@ -51,9 +52,76 @@ static ptrdiff_t IFindLoadOffset(void) {
 }
 
 static ptrdiff_t ILoadOff = 0xdeadbeef;
-
 extern "C" ptrdiff_t EXPORT IGetLoadOffset(void) {
 	return ILoadOff;
+}
+
+size_t IGetModList(const char*** modlistptr) {
+	DWORD envlen = GetEnvironmentVariableA(TEIN_MODS_ENVVAR, NULL, 0);
+	if (envlen == 0) return 0;
+	
+	char* envstr = (char*)malloc(envlen);
+	if (envstr == NULL) return 0;
+	GetEnvironmentVariableA(TEIN_MODS_ENVVAR, envstr, envlen);
+	envlen--;
+	
+	IPrint("%s='%s'\n", TEIN_MODS_ENVVAR, envstr);
+	
+	if (envstr[envlen - 1] != ';') {
+		free(envstr);
+		return 0;
+	}
+	
+	size_t modcount = 0;
+	for (size_t i = 0; i < envlen; i++) {
+		if (envstr[i] == ';') modcount++;
+	}
+	
+	const char** modlist = (const char**)malloc(modcount * sizeof(char*));
+	if (modlist == NULL) {
+		free(envstr);
+		return 0;
+	}
+	
+	size_t startindex = 0;
+	size_t modindex = 0;
+	for (size_t i = 0; i < envlen; i++) {
+		if (envstr[i] == ';') {
+			modlist[modindex] = &envstr[startindex];
+			envstr[i] = 0;
+			startindex = i + 1;
+			modindex++;
+		}
+	}
+	
+	*modlistptr = modlist;
+	return modcount;
+}
+
+bool ILoadMod(const char* mod) {
+	HMODULE module = LoadLibraryA(mod);
+	if (module == NULL) return false;
+	
+	IModInitFn modinitfn = (IModInitFn)GetProcAddress(module, "ModMain");
+	if (modinitfn == NULL) return false;
+	
+	return modinitfn() != 0;
+}
+
+void ILoadMods(void) {
+	const char** mods;
+	size_t modcount = IGetModList(&mods);
+	if (modcount == 0) {
+		IPrint("No mods found\n");
+		return;
+	}
+	
+	for (size_t i = 0; i < modcount; i++) {
+		IPrint("Loading %s\n", mods[i]);
+		if (!ILoadMod(mods[i])) {
+			IPrint("Failed to load %s\n", mods[i]);
+		}
+	}
 }
 
 bool IInit(void) {
@@ -66,12 +134,12 @@ bool IInit(void) {
 		return false;
 	}
 	
-	IPatchNOP((void*)TEIN_ADDR_CHAINCHOMP_DASH, 175);
-	
 	if (!IRegisterHooks()) {
 		IPrint("IRegisterHooks failed\n");
 		return false;
 	}
+	
+	ILoadMods();
 	
 	return true;
 }
